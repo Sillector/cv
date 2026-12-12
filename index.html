@@ -7,7 +7,11 @@
 <meta name="description" content="Vadim Bulgakov — Senior Backend Developer (PHP, C#). 10+ years, high-load gamedev (~5k RPS), microservices, Kafka, PostgreSQL, AWS, Kubernetes. Limassol, Cyprus.">
 <meta property="og:title" content="Vadim Bulgakov — Senior Backend Developer">
 <meta property="og:description" content="PHP · C# · Microservices · Kafka · PostgreSQL · AWS · Kubernetes">
-<meta property="og:image" content="img/photo.png">
+<meta property="og:image" content="https://vbulgakov.com/img/photo.png">
+<meta property="og:url" content="https://vbulgakov.com/">
+<meta property="og:type" content="profile">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://vbulgakov.com/">
 <meta name="theme-color" content="#07080d" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f6f5fb" media="(prefers-color-scheme: light)">
 <script>
@@ -123,8 +127,8 @@
   .lang button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
 
   /* ---------- hero ---------- */
-  .hero { min-height: 100vh; display: grid; grid-template-columns: 1.1fr 1fr .8fr; align-items: center; gap: 28px; padding: 100px 0 40px; }
-  .hero-wrap { max-width: 1400px; }
+  .hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 48px; padding: 100px 0 40px; }
+  .hero-wrap { max-width: 1240px; }
   .badge {
     display: inline-flex; align-items: center; gap: 10px; padding: 7px 14px 7px 10px; border-radius: 999px;
     border: 1px solid var(--line); background: var(--card); font-size: 14px; color: var(--muted); font-weight: 600;
@@ -181,36 +185,6 @@
   .pin { position: absolute; left: 0; bottom: 14%; z-index: 3; display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 12px;
     font-weight: 600; font-size: 14px; background: var(--surface); border: 1px solid var(--line); backdrop-filter: blur(10px); transition: transform .25s ease-out; }
   .pin svg { width: 16px; height: 16px; color: var(--cyan); }
-
-  /* widgets */
-  .intro { position: relative; z-index: 4; }
-  .hero > * { min-width: 0; }
-  .widget { min-width: 0; }
-  .widgets { display: flex; flex-direction: column; gap: 18px; align-self: center; }
-  .widget { position: relative; border-radius: 16px; background: var(--surface); border: 1px solid rgba(139,92,246,.28); backdrop-filter: blur(12px);
-    box-shadow: 0 20px 50px -20px var(--shadow), inset 0 0 30px -18px rgba(139,92,246,.6);
-    animation: bob var(--d, 6s) ease-in-out infinite; animation-delay: var(--delay, 0s); transition: transform .25s ease-out; }
-  .widget.code { font: 12.5px/1.75 var(--mono); }
-  .wbar { display: flex; align-items: center; gap: 6px; padding: 10px 12px; border-bottom: 1px solid var(--line); }
-  .wbar i { width: 9px; height: 9px; border-radius: 50%; background: #ff5f57; } .wbar i:nth-child(2) { background: #febc2e; } .wbar i:nth-child(3) { background: #28c840; }
-  .wbar span { margin-left: 8px; font-size: 11.5px; color: var(--muted); }
-  .widget pre { margin: 0; padding: 10px 14px 12px; color: var(--code); white-space: pre; overflow-x: auto; scrollbar-width: none; font: inherit; }
-  .widget .ln { color: var(--code-ln); display: inline-block; width: 18px; }
-  .widget .kw { color: var(--kw); } .widget .fn { color: var(--fn); } .widget .cm { color: var(--code-cm); }
-  .widget.rps { padding: 14px 16px; }
-  .whead { display: flex; justify-content: space-between; font-weight: 600; font-size: 14px; }
-  .live { color: var(--lime); font: 700 11px var(--mono); letter-spacing: .08em; animation: blink 1.6s steps(1) infinite; }
-  #rpsChart { width: 100%; height: 90px; display: block; margin: 6px 0 2px; }
-  .rpsval { text-align: right; font: 800 26px var(--head); }
-  .rpsval small { font: 600 13px var(--body); color: var(--muted); }
-  .widget.arch { padding: 10px; }
-  .archsvg { width: 100%; display: block; }
-  .archsvg .flow path { stroke-dasharray: 4 6; animation: dash 1.4s linear infinite; }
-  @keyframes dash { to { stroke-dashoffset: -20; } }
-  .archsvg .nodes rect { fill: var(--soft); stroke: rgba(34,211,238,.45); }
-  .archsvg .nodes .hub { fill: rgba(139,92,246,.2); stroke: #8b5cf6; filter: drop-shadow(0 0 6px #8b5cf6); }
-  .archsvg text { fill: var(--text); font: 600 10px var(--body); text-anchor: middle; }
-  .archsvg .hubt { font-size: 10.5px; font-weight: 700; }
 
   .chip {
     position: absolute; z-index: 3; display: inline-flex; align-items: center; gap: 8px;
@@ -332,17 +306,10 @@
 
   [data-lang="ru"] .en, [data-lang="en"] .ru { display: none !important; }
 
-  @media (max-width: 1440px) { .widget.code { font-size: 11.5px; } }
-  @media (max-width: 1240px) {
-    .hero { grid-template-columns: 1fr 1.1fr; }
-    .widgets { grid-column: 1 / -1; flex-direction: row; }
-    .widgets .widget { flex: 1; }
-  }
   @media (max-width: 980px) {
     .hero { grid-template-columns: 1fr; padding-top: 90px; }
     .portrait { height: 420px; min-height: 0; max-width: 420px; width: 100%; justify-self: center; }
     .pbox { transform: translateX(-40%); }
-    .widgets { display: none; }
     .portrait { margin-left: 0; }
     .stats { grid-template-columns: repeat(2, 1fr); }
     .ai, .skills, .hacks { grid-template-columns: 1fr; }
@@ -353,7 +320,6 @@
     .wrap { padding: 0 18px; }
     .chip { font-size: 12px; padding: 7px 10px; }
     .portrait { height: 360px; }
-    .widget.code { font-size: 11px; }
     .typed { font-size: 13px; }
     .role { white-space: normal; }
     .timeline { padding-left: 30px; }
@@ -369,7 +335,7 @@
     #net, .aurora, .grain, .spot, header.top, .marquee, .cta, .scroll-hint, .terminal, .chip { display: none !important; }
     .hero { min-height: 0; padding: 0; grid-template-columns: 150px 1fr; }
     .portrait { height: 180px; min-height: 0; }
-    .halo, .arc, .pin, .widgets, .bgp { display: none !important; }
+    .halo, .arc, .pin, .bgp { display: none !important; }
     h1, h2, .grad, .stat b, .ai .quote em { color: #000 !important; background: none !important; -webkit-text-fill-color: #000; }
     .card { background: #fff; border-color: #ddd; break-inside: avoid; }
     .reveal { opacity: 1 !important; transform: none !important; }
@@ -450,42 +416,6 @@
         </div>
       </div>
 
-      <div class="widgets">
-        <div class="widget code" data-depth="0.9" style="--d:7s">
-          <div class="wbar"><i></i><i></i><i></i><span>QuestService.cs</span></div>
-<pre><span class="ln">1</span><span class="kw">public async</span> Task <span class="fn">Handle</span>(PlayerEvent e)
-<span class="ln">2</span>{
-<span class="ln">3</span>  <span class="kw">if</span> (<span class="kw">await</span> _seen.<span class="fn">Exists</span>(e.Id)) <span class="kw">return</span>;
-<span class="ln">4</span>  <span class="kw">var</span> q = <span class="kw">await</span> _quests.<span class="fn">For</span>(e.PlayerId);
-<span class="ln">5</span>  q.<span class="fn">Progress</span>(e);   <span class="cm">// idempotent</span>
-<span class="ln">6</span>  <span class="kw">await</span> _uow.<span class="fn">Commit</span>(e.Id);
-<span class="ln">7</span>}</pre>
-        </div>
-        <div class="widget rps" data-depth="1.3" style="--d:6s;--delay:-2s">
-          <div class="whead"><span><span class="en">Load (RPS)</span><span class="ru">Нагрузка (RPS)</span></span><span class="live">● LIVE</span></div>
-          <canvas id="rpsChart" width="300" height="90"></canvas>
-          <div class="rpsval">~<b id="rpsNum">5000</b> <small>RPS</small></div>
-        </div>
-        <div class="widget arch" data-depth="1.1" style="--d:8s;--delay:-4s">
-          <svg viewBox="0 0 300 150" class="archsvg" aria-hidden="true">
-            <defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
-            <g class="flow" stroke="url(#lg)" stroke-width="1.6" fill="none">
-              <path d="M70 40 C 100 40, 100 75, 128 75"/><path d="M70 110 C 100 110, 100 75, 128 75"/>
-              <path d="M172 75 C 200 75, 200 22, 222 22"/><path d="M172 75 C 200 75, 200 58, 222 58"/>
-              <path d="M172 75 C 200 75, 200 94, 222 94"/><path d="M172 75 C 200 75, 200 130, 222 130"/>
-            </g>
-            <g class="nodes">
-              <rect x="6" y="28" width="64" height="24" rx="7"/><text x="38" y="44">Clients</text>
-              <rect x="6" y="98" width="64" height="24" rx="7"/><text x="38" y="114">Gateway</text>
-              <polygon class="hub" points="150,50 172,62 172,88 150,100 128,88 128,62"/><text x="150" y="79" class="hubt">Kafka</text>
-              <rect x="222" y="10" width="72" height="24" rx="7"/><text x="258" y="26">Quests</text>
-              <rect x="222" y="46" width="72" height="24" rx="7"/><text x="258" y="62">Offers</text>
-              <rect x="222" y="82" width="72" height="24" rx="7"/><text x="258" y="98">Game</text>
-              <rect x="222" y="118" width="72" height="24" rx="7"/><text x="258" y="134">AI tools</text>
-            </g>
-          </svg>
-        </div>
-      </div>
     </div>
     <div class="scroll-hint" aria-hidden="true"></div>
   </div>
@@ -728,37 +658,6 @@
   document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
 
 
-  /* ---------- live RPS chart ---------- */
-  (function () {
-    var c = document.getElementById('rpsChart'); if (!c) return;
-    var g = c.getContext('2d'), num = document.getElementById('rpsNum'), pts = [], N = 48, base = 5000;
-    for (var i = 0; i < N; i++) pts.push(base + Math.sin(i / 4) * 450 + (Math.random() - .5) * 500);
-    function draw() {
-      var dpr = Math.min(window.devicePixelRatio || 1, 2), w = c.clientWidth, h = c.clientHeight;
-      if (c.width !== w * dpr) { c.width = w * dpr; c.height = h * dpr; }
-      g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h);
-      var min = 3600, max = 6400, step = w / (N - 1);
-      var y = function (v) { return h - 6 - (v - min) / (max - min) * (h - 12); };
-      g.beginPath(); pts.forEach(function (v, i) { i ? g.lineTo(i * step, y(v)) : g.moveTo(0, y(v)); });
-      var line = g.createLinearGradient(0, 0, w, 0); line.addColorStop(0, '#8b5cf6'); line.addColorStop(1, '#22d3ee');
-      g.strokeStyle = line; g.lineWidth = 2; g.shadowColor = '#22d3ee'; g.shadowBlur = 10; g.stroke(); g.shadowBlur = 0;
-      g.lineTo(w, h); g.lineTo(0, h); g.closePath();
-      var fill = g.createLinearGradient(0, 0, 0, h); fill.addColorStop(0, 'rgba(34,211,238,.25)'); fill.addColorStop(1, 'rgba(34,211,238,0)');
-      g.fillStyle = fill; g.fill();
-      var lx = (N - 1) * step, ly = y(pts[N - 1]);
-      g.fillStyle = '#a3e635'; g.beginPath(); g.arc(lx - 3, ly, 3.5, 0, 6.283); g.fill();
-    }
-    draw();
-    if (reduce) return;
-    var t = 0;
-    setInterval(function () {
-      t++; pts.shift();
-      var v = base + Math.sin(t / 5) * 500 + (Math.random() - .5) * 600 + (Math.random() < .05 ? 700 : 0);
-      pts.push(v); num.textContent = Math.round(v / 10) * 10; draw();
-    }, 700);
-    window.addEventListener('resize', draw);
-  })();
-
   /* ---------- card glow follows cursor ---------- */
   document.querySelectorAll('.card').forEach(function (c) {
     c.addEventListener('pointermove', function (e) {
@@ -771,7 +670,7 @@
   if (reduce) return;
 
   /* ---------- spotlight + parallax chips ---------- */
-  var spot = document.getElementById('spot'), chips = document.querySelectorAll('.chip, .pin, .widget'), mx = 0, my = 0;
+  var spot = document.getElementById('spot'), chips = document.querySelectorAll('.chip, .pin'), mx = 0, my = 0;
   window.addEventListener('pointermove', function (e) {
     spot.style.left = e.clientX + 'px'; spot.style.top = e.clientY + 'px';
     mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5;
