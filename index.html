@@ -330,6 +330,18 @@
     .timeline::before { left: 4px; }
   }
 
+
+  .hack-media { position: relative; margin: -28px -28px 20px; aspect-ratio: 16/10; overflow: hidden; cursor: pointer; background: #000; border-bottom: 1px solid var(--line); }
+  .hack-media video, .hack-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s ease, opacity .3s; opacity: .85; }
+  .hack:hover .hack-media video, .hack:hover .hack-media img { transform: scale(1.04); opacity: 1; }
+  .hack-media .g-play { width: 58px; height: 58px; margin: -29px 0 0 -29px; }
+  .hack-media .g-play::after { left: 23px; top: 17px; border-left-width: 17px; border-top-width: 12px; border-bottom-width: 12px; }
+  .hack-media.tall video { object-fit: contain; }
+  .hack button.more { background: none; border: 0; padding: 0; font: inherit; cursor: pointer; }
+  .lightbox { width: min(1100px, 94vw); max-height: 90vh; padding: 0; border: 1px solid var(--line); border-radius: 16px; background: #000; overflow: visible; }
+  .lightbox::backdrop { background: rgba(4,5,10,.82); backdrop-filter: blur(6px); }
+  .lb-body video, .lb-body iframe { display: block; width: 100%; max-height: 86vh; aspect-ratio: 16/9; border: 0; border-radius: 16px; background: #000; }
+  .lb-close { position: absolute; right: -14px; top: -14px; width: 36px; height: 36px; border-radius: 50%; border: 0; background: var(--grad); color: #fff; font-size: 22px; line-height: 1; cursor: pointer; z-index: 1; }
   /* job media gallery */
   .job.has-media { display: grid; grid-template-columns: minmax(0,1fr) minmax(300px, 46%); gap: 32px; align-items: start; }
   .job.has-media.no-media { display: block; }
@@ -571,13 +583,15 @@
       <div class="eyebrow reveal">// hackathons</div>
       <h2 class="reveal"><span class="en">Built fast, <span class="grad">won</span></span><span class="ru">Сделали быстро — <span class="grad">победили</span></span></h2>
       <div class="hacks">
-        <div class="card hack reveal"><div class="place">🥇</div><h3>VirusHack</h3>
+        <div class="card hack reveal"><div class="hack-media" data-youtube="IRiu_A0tJE4"><img loading="lazy" src="https://i.ytimg.com/vi/IRiu_A0tJE4/hqdefault.jpg" alt="AiTrainer demo"><button class="g-play" type="button" aria-label="Play demo"></button></div><div class="place">🥇</div><h3>VirusHack</h3>
           <p><span class="en">1st place. AiTrainer: exercise tracking through a webcam with pose detection.</span><span class="ru">1 место. AiTrainer: контроль упражнений через веб-камеру с распознаванием позы.</span></p>
-          <a class="more" href="https://www.youtube.com/watch?v=IRiu_A0tJE4" target="_blank" rel="noopener"><span class="en">Watch demo →</span><span class="ru">Смотреть демо →</span></a></div>
-        <div class="card hack reveal"><div class="place">🏆</div><h3>BitgesellHack</h3>
-          <p><span class="en">Winner. Cross-platform cold crypto wallet: Electron, Vue, PWA.</span><span class="ru">Победа. Кроссплатформенный холодный криптокошелёк: Electron, Vue, PWA.</span></p></div>
-        <div class="card hack reveal"><div class="place">⚡</div><h3>PhotoHack TikTok</h3>
-          <p><span class="en">Round 1 winner. Face morphing app: Python, Dlib, Nuxt.</span><span class="ru">Победа в 1 туре. Приложение для морфинга лиц: Python, Dlib, Nuxt.</span></p></div>
+          <button class="more" type="button" data-open><span class="en">Watch demo →</span><span class="ru">Смотреть демо →</span></button></div>
+        <div class="card hack reveal"><div class="hack-media" data-video="img/hacks/bitgesell.mp4"><video muted loop playsinline preload="metadata" src="img/hacks/bitgesell.mp4#t=0.5"></video><button class="g-play" type="button" aria-label="Play demo"></button></div><div class="place">🏆</div><h3>BitgesellHack</h3>
+          <p><span class="en">Winner. Cross-platform cold crypto wallet: Electron, Vue, PWA.</span><span class="ru">Победа. Кроссплатформенный холодный криптокошелёк: Electron, Vue, PWA.</span></p>
+          <button class="more" type="button" data-open><span class="en">Watch demo →</span><span class="ru">Смотреть демо →</span></button></div>
+        <div class="card hack reveal"><div class="hack-media tall" data-video="img/hacks/photohack.mp4"><video muted loop playsinline preload="metadata" src="img/hacks/photohack.mp4#t=0.5"></video><button class="g-play" type="button" aria-label="Play demo"></button></div><div class="place">⚡</div><h3>PhotoHack TikTok</h3>
+          <p><span class="en">Round 1 winner. Face morphing app: Python, Dlib, Nuxt.</span><span class="ru">Победа в 1 туре. Приложение для морфинга лиц: Python, Dlib, Nuxt.</span></p>
+          <button class="more" type="button" data-open><span class="en">Watch demo →</span><span class="ru">Смотреть демо →</span></button></div>
       </div>
     </section>
 
@@ -595,6 +609,7 @@
     </section>
   </div>
 </main>
+<dialog class="lightbox" aria-label="Demo"><button class="lb-close" type="button" aria-label="Close">&times;</button><div class="lb-body"></div></dialog>
 
 <footer><div class="wrap">© <span id="year"></span> Vadim Bulgakov · <span class="en">Built by hand, with a little help from AI</span><span class="ru">Сделано руками и немного с AI</span></div></footer>
 
@@ -810,6 +825,33 @@
     g.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
     g.addEventListener('touchend', function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) { go(i + (dx < 0 ? 1 : -1)); restart(); } x0 = null; });
     build(); restart();
+  });
+
+  // hackathon demos: muted preview while visible, full player in a lightbox
+  var lb = document.querySelector('.lightbox'), lbBody = lb && lb.querySelector('.lb-body');
+  function closeLb() { if (lb.open) lb.close(); }
+  if (lb) {
+    lb.addEventListener('close', function () { lbBody.innerHTML = ''; });
+    lb.querySelector('.lb-close').onclick = closeLb;
+    lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
+  }
+  document.querySelectorAll('.hack').forEach(function (card) {
+    var m = card.querySelector('.hack-media'); if (!m || !lb) return;
+    function open() {
+      if (m.dataset.youtube) {
+        lbBody.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + m.dataset.youtube + '?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Demo"></iframe>';
+      } else {
+        var v = document.createElement('video'); v.src = m.dataset.video; v.controls = true; v.autoplay = true; v.playsInline = true;
+        lbBody.innerHTML = ''; lbBody.appendChild(v);
+      }
+      lb.showModal();
+    }
+    m.addEventListener('click', open);
+    var btn = card.querySelector('[data-open]'); if (btn) btn.addEventListener('click', open);
+    var pv = m.querySelector('video');
+    if (pv && !reduce && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { var p = pv.play(); if (p && p.catch) p.catch(function () {}); } else pv.pause(); }); }, { threshold: 0.4 }).observe(pv);
+    }
   });
 })();
 </script>
