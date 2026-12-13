@@ -275,7 +275,8 @@
   .job li::before { content: "→"; position: absolute; left: 0; color: var(--violet); font-weight: 700; }
   .job .stack { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
 
-  .hacks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .hacks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  @media (max-width: 1240px) { .hacks { grid-template-columns: repeat(2, 1fr); } }
   .hack .place { font: 800 44px/1 var(--head); margin-bottom: 14px; }
   .hack h3 { font: 700 18px var(--head); margin: 0 0 8px; }
   .hack p { margin: 0; color: var(--muted); }
@@ -580,8 +581,8 @@
     </section>
 
     <section id="hackathons">
-      <div class="eyebrow reveal">// hackathons</div>
-      <h2 class="reveal"><span class="en">Built fast, <span class="grad">won</span></span><span class="ru">Сделали быстро — <span class="grad">победили</span></span></h2>
+      <div class="eyebrow reveal">// hackathons &amp; projects</div>
+      <h2 class="reveal"><span class="en">Hackathons &amp; <span class="grad">side projects</span></span><span class="ru">Хакатоны и <span class="grad" style="white-space:nowrap">пет-проекты</span></span></h2>
       <div class="hacks">
         <div class="card hack reveal"><div class="hack-media" data-youtube="IRiu_A0tJE4"><img loading="lazy" src="https://i.ytimg.com/vi/IRiu_A0tJE4/hqdefault.jpg" alt="AiTrainer demo"><button class="g-play" type="button" aria-label="Play demo"></button></div><div class="place">🥇</div><h3>VirusHack</h3>
           <p><span class="en">1st place. AiTrainer: exercise tracking through a webcam with pose detection.</span><span class="ru">1 место. AiTrainer: контроль упражнений через веб-камеру с распознаванием позы.</span></p>
@@ -591,6 +592,9 @@
           <button class="more" type="button" data-open><span class="en">Watch demo →</span><span class="ru">Смотреть демо →</span></button></div>
         <div class="card hack reveal"><div class="hack-media tall" data-video="img/hacks/photohack.mp4"><video muted loop playsinline preload="metadata" src="img/hacks/photohack.mp4#t=0.5"></video><button class="g-play" type="button" aria-label="Play demo"></button></div><div class="place">⚡</div><h3>PhotoHack TikTok</h3>
           <p><span class="en">Round 1 winner. Face morphing app: Python, Dlib, Nuxt.</span><span class="ru">Победа в 1 туре. Приложение для морфинга лиц: Python, Dlib, Nuxt.</span></p>
+          <button class="more" type="button" data-open><span class="en">Watch demo →</span><span class="ru">Смотреть демо →</span></button></div>
+        <div class="card hack reveal"><div class="hack-media" data-video="img/projects/handfont.mp4"><video muted loop playsinline preload="metadata" src="img/projects/handfont.mp4#t=3"></video><button class="g-play" type="button" aria-label="Play demo"></button></div><div class="place">✍️</div><h3>HandFont</h3>
+          <p><span class="en">Pet project, 2018. Turns a photo of handwriting into a font: Laravel, Python, OpenCV, async processing.</span><span class="ru">Пет-проект, 2018. Делает шрифт из фото рукописного текста: Laravel, Python, OpenCV, асинхронная обработка.</span></p>
           <button class="more" type="button" data-open><span class="en">Watch demo →</span><span class="ru">Смотреть демо →</span></button></div>
       </div>
     </section>
